@@ -1,0 +1,101 @@
+============================================================
+              LIBRARY MANAGEMENT SYSTEM - SAMPLE RUNS
+============================================================
+
+--- Run 1: View Books ---
+
+========== Library Manager ==========
+1. View Books      5. Borrow Book
+2. View Members    6. Return Book
+3. Add Book        7. View Transactions
+4. Add Member      0. Exit
+======================================
+Choice: 1
+
+ID   Title                          Author                    Available
+----------------------------------------------------------------------
+1    The Great Gatsby               F. Scott Fitzgerald       yes
+2    1984                           George Orwell             yes
+3    To Kill a Mockingbird          Harper Lee                yes
+
+--- Run 2: View Members ---
+
+Choice: 2
+
+ID   Name
+--------------------
+1    Alice
+2    Bob
+
+--- Run 3: Add a New Book ---
+
+Choice: 3
+Title: The Alchemist
+Author: Paulo Coelho
+✔ Book added with ID 4
+
+--- Run 4: Add a New Member ---
+
+Choice: 4
+Name: Charlie
+✔ Member added with ID 3
+
+--- Run 5: Borrow a Book ---
+
+Choice: 5
+
+Available books:
+  [1] The Great Gatsby by F. Scott Fitzgerald
+  [2] 1984 by George Orwell
+  [3] To Kill a Mockingbird by Harper Lee
+  [4] The Alchemist by Paulo Coelho
+Book ID to borrow: 2
+Member ID: 1
+✔ '1984' borrowed by Alice. Due: 2026-02-28
+
+--- Run 6: View Books After Borrow ---
+
+Choice: 1
+
+ID   Title                          Author                    Available
+----------------------------------------------------------------------
+1    The Great Gatsby               F. Scott Fitzgerald       yes
+2    1984                           George Orwell             no
+3    To Kill a Mockingbird          Harper Lee                yes
+4    The Alchemist                  Paulo Coelho              yes
+
+--- Run 7: Return a Book ---
+
+Choice: 6
+
+Open borrows:
+  [Txn 1] Book: 1984, Due: 2026-02-28
+Transaction ID to return: 1
+✔ Book returned. Late days: 0, Fee: Rs 0.00
+
+--- Run 8: View Transactions ---
+
+Choice: 7
+
+ID   Book   Member   Borrowed     Due          Returned     Fee
+---------------------------------------------------------------------------
+1    2      1        2026-02-14   2026-02-28   2026-02-14   Rs 0.0
+
+--- Run 9: Invalid Input Handling ---
+
+Choice: 5
+
+Available books:
+  [1] The Great Gatsby by F. Scott Fitzgerald
+  [2] 1984 by George Orwell
+  [3] To Kill a Mockingbird by Harper Lee
+Book ID to borrow: 99
+Error: Invalid or unavailable book ID.
+
+Choice: 9
+Invalid choice, try again.
+
+--- Run 10: Exit ---
+
+Choice: 0
+Goodbye!
