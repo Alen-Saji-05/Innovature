@@ -1,0 +1,163 @@
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 1
+Name: Alice Johnson
+Age: 20
+Grade: A
+Email: alice@example.com
+Student added.
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 1
+Name: Bob Smith
+Age: 22
+Grade: B
+Email: bob@example.com
+Student added.
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 2
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+1    Alice Johnson       20   A         alice@example.com
+2    Bob Smith           22   B         bob@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 3
+Student ID to update: 2
+Field (name/age/grade/email): grade
+New grade: A+
+Updated.
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 2
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+1    Alice Johnson       20   A         alice@example.com
+2    Bob Smith           22   A+        bob@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 5
+Search by (name/grade/id): name
+Enter name: Alice
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+1    Alice Johnson       20   A         alice@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 5
+Search by (name/grade/id): grade
+Enter grade: A+
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+2    Bob Smith           22   A+        bob@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 5
+Search by (name/grade/id): id
+Enter id: 1
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+1    Alice Johnson       20   A         alice@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 6
+Exported to students.csv
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 4
+Student ID to delete: 2
+Deleted.
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 2
+ID   Name                Age  Grade     Email
+-----------------------------------------------------------------
+1    Alice Johnson       20   A         alice@example.com
+
+--- Student Record Management ---
+1. Add Student
+2. View All
+3. Update Student
+4. Delete Student
+5. Search Student
+6. Export to CSV
+7. Exit
+Choice: 7
+Bye!
