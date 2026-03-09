@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "User Notes API",
+    "name": "Notes API – Week 6 (Categories, Tags & Search)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -57,18 +57,157 @@
       ]
     },
     {
-      "name": "Notes",
+      "name": "Categories",
       "item": [
         {
-          "name": "List Notes",
+          "name": "List Categories",
           "request": {
             "method": "GET",
-            "url": "{{base_url}}/notes",
+            "url": "{{base_url}}/categories",
             "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
           }
         },
         {
-          "name": "Create Note",
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/categories",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Work\" }"
+            }
+          }
+        },
+        {
+          "name": "Create Category – Personal",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/categories",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Personal\" }"
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/categories/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Office\" }"
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/categories/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "List Tags",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/tags",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Create Tag – urgent",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/tags",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"urgent\" }"
+            }
+          }
+        },
+        {
+          "name": "Create Tag – review",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/tags",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"review\" }"
+            }
+          }
+        },
+        {
+          "name": "Create Tag – python",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/tags",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"python\" }"
+            }
+          }
+        },
+        {
+          "name": "Update Tag",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/tags/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"critical\" }"
+            }
+          }
+        },
+        {
+          "name": "Delete Tag",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/tags/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "item": [
+        {
+          "name": "Create Note (with category & tags)",
           "request": {
             "method": "POST",
             "url": "{{base_url}}/notes",
@@ -78,8 +217,78 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{ \"title\": \"My Note\", \"body\": \"This is a test note.\" }"
+              "raw": "{ \"title\": \"Sprint Planning\", \"body\": \"Discuss Q2 goals and deliverables\", \"category_id\": 1, \"tag_ids\": [1, 2] }"
             }
+          }
+        },
+        {
+          "name": "Create Note (no category)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/notes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": \"Grocery List\", \"body\": \"Milk, eggs, bread\" }"
+            }
+          }
+        },
+        {
+          "name": "Create Note (Personal + python tag)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/notes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": \"Learn Flask\", \"body\": \"Study ORM relationships and migrations\", \"category_id\": 2, \"tag_ids\": [3] }"
+            }
+          }
+        },
+        {
+          "name": "List All Notes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notes",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Filter by Category",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notes?category=Work",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Filter by Tag",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notes?tag=urgent",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Keyword Search",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notes?q=goals",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Combined Filter + Search",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/notes?category=Work&tag=urgent&q=sprint",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
           }
         },
         {
@@ -91,7 +300,7 @@
           }
         },
         {
-          "name": "Update Note",
+          "name": "Update Note (change category & tags)",
           "request": {
             "method": "PUT",
             "url": "{{base_url}}/notes/1",
@@ -101,7 +310,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{ \"title\": \"Updated Note\", \"body\": \"Updated body.\" }"
+              "raw": "{ \"title\": \"Updated Sprint Planning\", \"body\": \"Revised Q2 goals\", \"category_id\": 2, \"tag_ids\": [3] }"
             }
           }
         },
