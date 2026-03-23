@@ -1,0 +1,190 @@
+{
+	"info": {
+		"name": "2FA Auth System",
+		"description": "Week 8 — Two-Factor Authentication with Email OTP",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000"
+		},
+		{
+			"key": "jwt_token",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "1. Register User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"mypass123\",\n    \"role\": \"user\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/register",
+					"host": ["{{base_url}}"],
+					"path": ["register"]
+				}
+			}
+		},
+		{
+			"name": "2. Register Admin",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"adminpass123\",\n    \"role\": \"admin\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/register",
+					"host": ["{{base_url}}"],
+					"path": ["register"]
+				}
+			}
+		},
+		{
+			"name": "3. Login (sends OTP)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"mypass123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": ["{{base_url}}"],
+					"path": ["login"]
+				}
+			}
+		},
+		{
+			"name": "4. Verify OTP (get JWT)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"if (jsonData.access_token) {",
+							"    pm.collectionVariables.set('jwt_token', jsonData.access_token);",
+							"    console.log('Token saved!');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"otp\": \"PASTE_OTP_HERE\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/verify-otp",
+					"host": ["{{base_url}}"],
+					"path": ["verify-otp"]
+				}
+			}
+		},
+		{
+			"name": "5. Dashboard (any auth user)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/dashboard",
+					"host": ["{{base_url}}"],
+					"path": ["dashboard"]
+				}
+			}
+		},
+		{
+			"name": "6. Admin Panel (admin only)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/admin",
+					"host": ["{{base_url}}"],
+					"path": ["admin"]
+				}
+			}
+		},
+		{
+			"name": "7. List Users (admin only)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/users",
+					"host": ["{{base_url}}"],
+					"path": ["users"]
+				}
+			}
+		},
+		{
+			"name": "8. Login with Wrong Password (test lockout)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"wrongpassword\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": ["{{base_url}}"],
+					"path": ["login"]
+				}
+			}
+		}
+	]
+}
