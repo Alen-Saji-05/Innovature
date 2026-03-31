@@ -1,0 +1,136 @@
+{
+	"info": {
+		"name": "Week 9 - E-commerce API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{ "key": "base_url", "value": "http://127.0.0.1:5000/api" }
+	],
+	"item": [
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Get All Categories",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/categories" } }
+				},
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"url": { "raw": "{{base_url}}/categories" },
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{ \"name\": \"Sports\" }" }
+					}
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get Products (Paginated)",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?page=1&per_page=5" } }
+				},
+				{
+					"name": "Search Products by Name",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?search=laptop" } }
+				},
+				{
+					"name": "Filter by Category",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?category_id=1" } }
+				},
+				{
+					"name": "Filter by Price Range",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?min_price=20&max_price=100" } }
+				},
+				{
+					"name": "Combined Filter + Sort + Paginate",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?category_id=1&min_price=50&sort=price&order=desc&page=1&per_page=3" } }
+				},
+				{
+					"name": "Get Single Product",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/1" } }
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"url": { "raw": "{{base_url}}/products" },
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{ \"name\": \"Gaming Mouse\", \"price\": 59.99, \"stock\": 75, \"category_id\": 1, \"description\": \"RGB gaming mouse\" }" }
+					}
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"url": { "raw": "{{base_url}}/products/1" },
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{ \"price\": 44.99 }" }
+					}
+				},
+				{
+					"name": "Delete Product",
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/products/10" } }
+				},
+				{
+					"name": "Product Stats (Aggregations)",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/stats" } }
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/users" } }
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"url": { "raw": "{{base_url}}/users" },
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{ \"username\": \"john\", \"email\": \"john@example.com\" }" }
+					}
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "Get Cart",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/cart/1" } }
+				},
+				{
+					"name": "Add to Cart",
+					"request": { "method": "POST", "url": { "raw": "{{base_url}}/cart/1/add/1" } }
+				},
+				{
+					"name": "Remove from Cart",
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/cart/1/remove/1" } }
+				}
+			]
+		},
+		{
+			"name": "Wishlist (Extra Feature)",
+			"item": [
+				{
+					"name": "Get Wishlist",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/wishlist/1" } }
+				},
+				{
+					"name": "Add to Wishlist",
+					"request": { "method": "POST", "url": { "raw": "{{base_url}}/wishlist/1/add/2" } }
+				},
+				{
+					"name": "Remove from Wishlist",
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/wishlist/1/remove/2" } }
+				}
+			]
+		}
+	]
+}
