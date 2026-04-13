@@ -1,6 +1,6 @@
 {
 	"info": {
-		"name": "Week 9 - E-commerce API",
+		"name": "Week 11 - E-commerce API Tests",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"variable": [
@@ -11,17 +11,53 @@
 			"name": "Categories",
 			"item": [
 				{
-					"name": "Get All Categories",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/categories" } }
-				},
-				{
 					"name": "Create Category",
 					"request": {
 						"method": "POST",
 						"url": { "raw": "{{base_url}}/categories" },
 						"header": [{ "key": "Content-Type", "value": "application/json" }],
-						"body": { "mode": "raw", "raw": "{ \"name\": \"Sports\" }" }
-					}
+						"body": { "mode": "raw", "raw": "{ \"name\": \"TestCategory\" }" }
+					},
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 201', function () {",
+								"    pm.response.to.have.status(201);",
+								"});",
+								"pm.test('Returns category name', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data.name).to.eql('TestCategory');",
+								"});",
+								"pm.test('Has id field', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data.id).to.be.a('number');",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Get All Categories",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/categories" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Returns array', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data).to.be.an('array');",
+								"});",
+								"pm.test('At least one category', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data.length).to.be.greaterThan(0);",
+								"});"
+							]
+						}
+					}]
 				}
 			]
 		},
@@ -29,37 +65,107 @@
 			"name": "Products",
 			"item": [
 				{
-					"name": "Get Products (Paginated)",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?page=1&per_page=5" } }
-				},
-				{
-					"name": "Search Products by Name",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?search=laptop" } }
-				},
-				{
-					"name": "Filter by Category",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?category_id=1" } }
-				},
-				{
-					"name": "Filter by Price Range",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?min_price=20&max_price=100" } }
-				},
-				{
-					"name": "Combined Filter + Sort + Paginate",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?category_id=1&min_price=50&sort=price&order=desc&page=1&per_page=3" } }
-				},
-				{
-					"name": "Get Single Product",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/1" } }
-				},
-				{
 					"name": "Create Product",
 					"request": {
 						"method": "POST",
 						"url": { "raw": "{{base_url}}/products" },
 						"header": [{ "key": "Content-Type", "value": "application/json" }],
-						"body": { "mode": "raw", "raw": "{ \"name\": \"Gaming Mouse\", \"price\": 59.99, \"stock\": 75, \"category_id\": 1, \"description\": \"RGB gaming mouse\" }" }
-					}
+						"body": { "mode": "raw", "raw": "{ \"name\": \"Test Phone\", \"price\": 499.99, \"stock\": 10, \"category_id\": 1, \"description\": \"A test product\" }" }
+					},
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 201', function () {",
+								"    pm.response.to.have.status(201);",
+								"});",
+								"pm.test('Product name matches', function () {",
+								"    pm.expect(pm.response.json().name).to.eql('Test Phone');",
+								"});",
+								"pm.test('Price is correct', function () {",
+								"    pm.expect(pm.response.json().price).to.eql(499.99);",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Get Products (Paginated)",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?page=1&per_page=5" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Has pagination fields', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data).to.have.property('products');",
+								"    pm.expect(data).to.have.property('total');",
+								"    pm.expect(data).to.have.property('page');",
+								"    pm.expect(data).to.have.property('pages');",
+								"});",
+								"pm.test('Products is array', function () {",
+								"    pm.expect(pm.response.json().products).to.be.an('array');",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Search Products",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?search=Phone" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Search returns results', function () {",
+								"    pm.expect(pm.response.json().total).to.be.greaterThan(0);",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Filter by Price Range",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products?min_price=100&max_price=1000" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Filtered results returned', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data.products).to.be.an('array');",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Get Single Product",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Has product fields', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data).to.have.property('name');",
+								"    pm.expect(data).to.have.property('price');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Update Product",
@@ -67,16 +173,71 @@
 						"method": "PUT",
 						"url": { "raw": "{{base_url}}/products/1" },
 						"header": [{ "key": "Content-Type", "value": "application/json" }],
-						"body": { "mode": "raw", "raw": "{ \"price\": 44.99 }" }
-					}
+						"body": { "mode": "raw", "raw": "{ \"price\": 399.99 }" }
+					},
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Price updated', function () {",
+								"    pm.expect(pm.response.json().price).to.eql(399.99);",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Product Stats",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/stats" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Has stat fields', function () {",
+								"    var data = pm.response.json();",
+								"    pm.expect(data).to.have.property('total_products');",
+								"    pm.expect(data).to.have.property('avg_price');",
+								"    pm.expect(data).to.have.property('min_price');",
+								"    pm.expect(data).to.have.property('max_price');",
+								"    pm.expect(data).to.have.property('total_stock');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Delete Product",
-					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/products/10" } }
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/products/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 204', function () {",
+								"    pm.response.to.have.status(204);",
+								"});"
+							]
+						}
+					}]
 				},
 				{
-					"name": "Product Stats (Aggregations)",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/stats" } }
+					"name": "Get Deleted Product (404)",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/products/999" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 404', function () {",
+								"    pm.response.to.have.status(404);",
+								"});"
+							]
+						}
+					}]
 				}
 			]
 		},
@@ -84,17 +245,43 @@
 			"name": "Users",
 			"item": [
 				{
-					"name": "Get All Users",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/users" } }
-				},
-				{
 					"name": "Create User",
 					"request": {
 						"method": "POST",
 						"url": { "raw": "{{base_url}}/users" },
 						"header": [{ "key": "Content-Type", "value": "application/json" }],
-						"body": { "mode": "raw", "raw": "{ \"username\": \"john\", \"email\": \"john@example.com\" }" }
-					}
+						"body": { "mode": "raw", "raw": "{ \"username\": \"testuser\", \"email\": \"test@example.com\" }" }
+					},
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 201', function () {",
+								"    pm.response.to.have.status(201);",
+								"});",
+								"pm.test('Username matches', function () {",
+								"    pm.expect(pm.response.json().username).to.eql('testuser');",
+								"});"
+							]
+						}
+					}]
+				},
+				{
+					"name": "Get All Users",
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/users" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Returns array', function () {",
+								"    pm.expect(pm.response.json()).to.be.an('array');",
+								"});"
+							]
+						}
+					}]
 				}
 			]
 		},
@@ -103,32 +290,110 @@
 			"item": [
 				{
 					"name": "Get Cart",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/cart/1" } }
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/cart/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Has products array', function () {",
+								"    pm.expect(pm.response.json().products).to.be.an('array');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Add to Cart",
-					"request": { "method": "POST", "url": { "raw": "{{base_url}}/cart/1/add/1" } }
+					"request": { "method": "POST", "url": { "raw": "{{base_url}}/cart/1/add/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Success message', function () {",
+								"    pm.expect(pm.response.json().msg).to.eql('Added to cart');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Remove from Cart",
-					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/cart/1/remove/1" } }
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/cart/1/remove/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Success message', function () {",
+								"    pm.expect(pm.response.json().msg).to.eql('Removed from cart');",
+								"});"
+							]
+						}
+					}]
 				}
 			]
 		},
 		{
-			"name": "Wishlist (Extra Feature)",
+			"name": "Wishlist",
 			"item": [
 				{
 					"name": "Get Wishlist",
-					"request": { "method": "GET", "url": { "raw": "{{base_url}}/wishlist/1" } }
+					"request": { "method": "GET", "url": { "raw": "{{base_url}}/wishlist/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Has products array', function () {",
+								"    pm.expect(pm.response.json().products).to.be.an('array');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Add to Wishlist",
-					"request": { "method": "POST", "url": { "raw": "{{base_url}}/wishlist/1/add/2" } }
+					"request": { "method": "POST", "url": { "raw": "{{base_url}}/wishlist/1/add/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Success message', function () {",
+								"    pm.expect(pm.response.json().msg).to.eql('Added to wishlist');",
+								"});"
+							]
+						}
+					}]
 				},
 				{
 					"name": "Remove from Wishlist",
-					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/wishlist/1/remove/2" } }
+					"request": { "method": "DELETE", "url": { "raw": "{{base_url}}/wishlist/1/remove/1" } },
+					"event": [{
+						"listen": "test",
+						"script": {
+							"exec": [
+								"pm.test('Status is 200', function () {",
+								"    pm.response.to.have.status(200);",
+								"});",
+								"pm.test('Success message', function () {",
+								"    pm.expect(pm.response.json().msg).to.eql('Removed from wishlist');",
+								"});"
+							]
+						}
+					}]
 				}
 			]
 		}

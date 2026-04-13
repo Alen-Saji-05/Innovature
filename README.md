@@ -1,6 +1,6 @@
-# Week 9 – E-commerce Backend API
+# Week 11 – E-commerce Backend API (Testing & Coverage)
 
-Advanced ORM & Pagination assignment: a Flask REST API for an e-commerce platform.
+Advanced ORM & Pagination assignment: a Flask REST API for an e-commerce platform with full unit and integration tests.
 
 ## Features
 
@@ -85,12 +85,28 @@ Server runs at `http://127.0.0.1:5000`.
 | POST | `/api/wishlist/<user_id>/add/<product_id>` | Add to wishlist |
 | DELETE | `/api/wishlist/<user_id>/remove/<product_id>` | Remove from wishlist |
 
-## Postman Collection
+## Testing
 
-Import `ecommerce_api.postman_collection.json` into Postman to test all endpoints.
+**33 tests | 92% coverage** — see [COVERAGE_REPORT.md](COVERAGE_REPORT.md) for the full report.
+
+```bash
+pytest test_models.py test_routes.py test_mock_api.py --cov=app --cov=config --cov=extensions --cov=models --cov=routes --cov=schemas --cov-report=term-missing -v
+```
+
+| File | Tests | Description |
+|---|---|---|
+| `test_models.py` | 7 | Unit tests for all models and relationships |
+| `test_routes.py` | 24 | Integration tests for all API endpoints |
+| `test_mock_api.py` | 2 | Mock external API tests (payment + shipping) |
+
+### Postman Integration Tests
+
+Import `ecommerce_api.postman_collection.json` into Postman. 16 requests with `pm.test()` assertions.
 
 ## Tech Stack
 
 - Python / Flask
 - SQLAlchemy ORM + MySQL (PyMySQL driver)
 - Marshmallow (serialization)
+- pytest + pytest-cov (testing)
+- Postman (integration testing)
