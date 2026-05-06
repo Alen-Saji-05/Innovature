@@ -2,6 +2,7 @@ import './App.css';
 import StatsCard from './components/StatsCard/StatsCard';
 import RecentItems from './components/RecentItems/RecentItems';
 import Announcements from './components/Announcements/Announcements';
+import QuickActions from './components/QuickActions/QuickActions';
 
 // Sample data passed as props
 const statsData = [
@@ -43,6 +44,13 @@ const announcementsData = [
   },
 ];
 
+const quickActionsData = [
+  { icon: '➕', label: 'New Order', color: '#8b5cf6' },
+  { icon: '📊', label: 'Reports', color: '#3b82f6' },
+  { icon: '👤', label: 'Add User', color: '#34d399' },
+  { icon: '⚙️', label: 'Settings', color: '#f59e0b' },
+];
+
 function App() {
   return (
     <div className="dashboard">
@@ -69,6 +77,9 @@ function App() {
         <RecentItems items={recentItemsData} />
         <Announcements items={announcementsData} />
       </section>
+
+      {/* Quick Actions */}
+      <QuickActions actions={quickActionsData} />
     </div>
   );
 }
