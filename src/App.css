@@ -1,0 +1,4 @@
+/* App-level styles - kept minimal since pages handle their own styling */
+.app {
+  min-height: 100vh;
+}
