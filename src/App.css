@@ -1,0 +1,230 @@
+/* ===== Card ===== */
+.card {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.card p.subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.progress-bar .step-dot {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: #2a2a40;
+  transition: background 0.3s ease;
+}
+
+.progress-bar .step-dot.active {
+  background: #6c5ce7;
+}
+
+.progress-bar .step-dot.done {
+  background: #00cec9;
+}
+
+/* ===== Step Labels ===== */
+.step-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.step-labels span {
+  font-size: 0.7rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.step-labels span.active {
+  color: #6c5ce7;
+  font-weight: 600;
+}
+
+.step-labels span.done {
+  color: #00cec9;
+}
+
+/* ===== Form ===== */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #12121e;
+  border: 1px solid #2a2a40;
+  border-radius: 10px;
+  color: #eee;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6c5ce7;
+}
+
+.form-group input.error,
+.form-group select.error {
+  border-color: #ff6b6b;
+}
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+/* ===== Buttons ===== */
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #6c5ce7;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #5b4bd5;
+}
+
+.btn-secondary {
+  background: #2a2a40;
+  color: #ccc;
+}
+
+.btn-secondary:hover {
+  background: #333350;
+}
+
+/* ===== Success Screen ===== */
+.success {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.success .checkmark {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.success h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.success p {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary {
+  text-align: left;
+  background: #12121e;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #1e1e30;
+  font-size: 0.85rem;
+}
+
+.summary .row:last-child {
+  border-bottom: none;
+}
+
+.summary .row span:first-child {
+  color: #888;
+}
+
+/* ===== Password Strength ===== */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.4rem;
+}
+
+.strength-bar .segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: #2a2a40;
+  transition: background 0.3s;
+}
+
+.strength-bar .segment.weak {
+  background: #ff6b6b;
+}
+
+.strength-bar .segment.medium {
+  background: #feca57;
+}
+
+.strength-bar .segment.strong {
+  background: #00cec9;
+}
+
+.strength-text {
+  font-size: 0.7rem;
+  margin-top: 0.25rem;
+  color: #888;
+}
