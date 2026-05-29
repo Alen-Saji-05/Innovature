@@ -1,12 +1,59 @@
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import posts from "../data/posts";
+import axios from "axios";
 import "./BlogPost.css";
 
-// Single blog post view using route parameters (:id)
-function BlogPost() {
-  const { id } = useParams(); // Extract the 'id' route parameter
-  const post = posts.find((p) => p.id === parseInt(id, 10));
+const API_URL = "https://jsonplaceholder.typicode.com/posts";
 
+// Single blog post view — fetches from live API using route parameter :id
+function BlogPost() {
+  const { id } = useParams();
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchPost = async () => {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await axios.get(`${API_URL}/${id}`);
+        setPost(response.data);
+      } catch (err) {
+        setError(err.message || "Failed to load this post.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPost();
+  }, [id]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="post-loading">
+        <div className="spinner"></div>
+        <p>Loading post...</p>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="post-not-found">
+        <h2>Error</h2>
+        <p>{error}</p>
+        <Link to="/blog" className="back-link">
+          ← Back to Blog
+        </Link>
+      </div>
+    );
+  }
+
+  // Post not found
   if (!post) {
     return (
       <div className="post-not-found">
@@ -26,17 +73,15 @@ function BlogPost() {
       </Link>
 
       <header className="blog-post-header">
-        <span className="blog-post-category">{post.category}</span>
+        <span className="blog-post-category">Post #{post.id}</span>
         <h1 className="blog-post-title">{post.title}</h1>
         <div className="blog-post-meta">
-          <span>By {post.author}</span>
-          <span>•</span>
-          <span>{post.date}</span>
+          <span>By User {post.userId}</span>
         </div>
       </header>
 
       <div className="blog-post-content">
-        <p>{post.content}</p>
+        <p>{post.body}</p>
       </div>
     </article>
   );

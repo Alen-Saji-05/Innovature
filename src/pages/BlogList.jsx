@@ -1,110 +1,141 @@
-import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import posts from "../data/posts";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
 import "./BlogList.css";
 
-const POSTS_PER_PAGE = 4;
-const categories = ["All", "React", "JavaScript", "CSS"];
+const API_URL = "https://jsonplaceholder.typicode.com/posts";
+const POSTS_PER_PAGE = 10;
 
 function BlogList() {
-  // useSearchParams to keep category & page in URL
-  const [searchParams, setSearchParams] = useSearchParams();
-  const currentCategory = searchParams.get("category") || "All";
-  const currentPage = parseInt(searchParams.get("page") || "1", 10);
+  const [posts, setPosts] = useState([]);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
 
-  // Filter posts by category
-  const filteredPosts =
-    currentCategory === "All"
-      ? posts
-      : posts.filter((post) => post.category === currentCategory);
+  // Ref for the sentinel element at the bottom of the list
+  const observerRef = useRef(null);
 
-  // Pagination calculations
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
-  const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
-  const paginatedPosts = filteredPosts.slice(
-    startIndex,
-    startIndex + POSTS_PER_PAGE
+  // Fetch posts from JSONPlaceholder API
+  const fetchPosts = useCallback(async () => {
+    if (loading || !hasMore) return;
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await axios.get(API_URL, {
+        params: {
+          _page: page,
+          _limit: POSTS_PER_PAGE,
+        },
+      });
+
+      const newPosts = response.data;
+
+      // If fewer posts returned than limit, no more pages
+      if (newPosts.length < POSTS_PER_PAGE) {
+        setHasMore(false);
+      }
+
+      setPosts((prev) => [...prev, ...newPosts]);
+    } catch (err) {
+      setError(err.message || "Failed to fetch posts. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }, [page, loading, hasMore]);
+
+  // Fetch when page changes
+  useEffect(() => {
+    fetchPosts();
+  }, [page]);
+
+  // IntersectionObserver for infinite scroll
+  const lastPostRef = useCallback(
+    (node) => {
+      if (loading) return;
+
+      // Disconnect previous observer
+      if (observerRef.current) observerRef.current.disconnect();
+
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore && !loading) {
+          setPage((prev) => prev + 1);
+        }
+      });
+
+      if (node) observerRef.current.observe(node);
+    },
+    [loading, hasMore]
   );
 
-  // Handle category change
-  const handleCategoryChange = (category) => {
-    setSearchParams({ category, page: "1" });
-  };
-
-  // Handle page change
-  const handlePageChange = (page) => {
-    setSearchParams({ category: currentCategory, page: String(page) });
+  // Retry handler
+  const handleRetry = () => {
+    setError(null);
+    fetchPosts();
   };
 
   return (
     <div className="blog-list">
       <h1 className="blog-list-title">Blog Posts</h1>
+      <p className="blog-list-subtitle">
+        Live posts from JSONPlaceholder API — scroll down to load more
+      </p>
 
-      {/* Category Filters */}
-      <div className="category-filters">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`category-btn ${
-              currentCategory === cat ? "active" : ""
-            }`}
-            onClick={() => handleCategoryChange(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Post List */}
-      <div className="posts-grid">
-        {paginatedPosts.map((post) => (
-          <article key={post.id} className="post-card">
-            <span className="post-category">{post.category}</span>
-            <h2 className="post-title">
-              <Link to={`/blog/${post.id}`}>{post.title}</Link>
-            </h2>
-            <p className="post-excerpt">{post.excerpt}</p>
-            <div className="post-meta">
-              <span>{post.author}</span>
-              <span>{post.date}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {paginatedPosts.length === 0 && (
-        <p className="no-posts">No posts found in this category.</p>
-      )}
-
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="pagination">
-          <button
-            className="page-btn"
-            disabled={currentPage <= 1}
-            onClick={() => handlePageChange(currentPage - 1)}
-          >
-            ← Prev
-          </button>
-
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-            <button
-              key={page}
-              className={`page-btn ${currentPage === page ? "active" : ""}`}
-              onClick={() => handlePageChange(page)}
-            >
-              {page}
-            </button>
-          ))}
-
-          <button
-            className="page-btn"
-            disabled={currentPage >= totalPages}
-            onClick={() => handlePageChange(currentPage + 1)}
-          >
-            Next →
+      {/* Error State */}
+      {error && (
+        <div className="error-box">
+          <span className="error-icon">⚠️</span>
+          <p>{error}</p>
+          <button className="retry-btn" onClick={handleRetry}>
+            Retry
           </button>
         </div>
+      )}
+
+      {/* Posts List */}
+      <div className="posts-grid">
+        {posts.map((post, index) => {
+          const isLast = index === posts.length - 1;
+          return (
+            <article
+              key={post.id}
+              className="post-card"
+              ref={isLast ? lastPostRef : null}
+            >
+              <span className="post-id">#{post.id}</span>
+              <h2 className="post-title">
+                <Link to={`/blog/${post.id}`}>{post.title}</Link>
+              </h2>
+              <p className="post-excerpt">{post.body}</p>
+              <div className="post-meta">
+                <span>User {post.userId}</span>
+                <Link to={`/blog/${post.id}`} className="read-more">
+                  Read More →
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Loading State */}
+      {loading && (
+        <div className="loading-box">
+          <div className="spinner"></div>
+          <p>Loading posts...</p>
+        </div>
+      )}
+
+      {/* End of Posts */}
+      {!hasMore && posts.length > 0 && (
+        <p className="end-message">You've reached the end — no more posts!</p>
+      )}
+
+      {/* Empty State (no posts and not loading) */}
+      {!loading && !error && posts.length === 0 && (
+        <p className="no-posts">No posts found.</p>
       )}
     </div>
   );
