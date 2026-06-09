@@ -1,21 +1,23 @@
-# Week 15 – Blog App (React Router v6)
+# Week 16 – Blog App with Live API (Fetch, Axios, useEffect)
 
-A blog application built with React and React Router v6, demonstrating **route parameters**, **nested routes**, **category filters**, and **pagination**.
+A React blog application connected to a **live public API** (JSONPlaceholder), demonstrating **Axios**, **loading/error states**, **useEffect**, and **infinite scroll**.
 
 ## Topics Covered
 
-- React Router v6
-- Route Parameters (`useParams`)
-- Nested Routes (`Outlet`)
-- Search Params (`useSearchParams`)
+- Fetch API vs Axios
+- Loading and error state management
+- `useEffect` hook for side effects
+- IntersectionObserver API for infinite scroll
 
 ## Features
 
-- **Paginated Blog List** – Posts are displayed 4 per page with Prev/Next and page number navigation.
-- **Category Filters** – Filter posts by React, JavaScript, or CSS categories.
-- **Single Blog Post View** – Dynamic route (`/blog/:id`) renders individual post content.
-- **Nested Routes** – `/blog` uses a layout route with `<Outlet />` to render child routes.
-- **Active Navigation** – `NavLink` highlights the current page in the navbar.
+- **Live API Data** – Posts fetched dynamically from `https://jsonplaceholder.typicode.com/posts`.
+- **Axios HTTP Client** – Clean request syntax with query params (`_page`, `_limit`).
+- **Loading States** – Animated spinners displayed during API calls.
+- **Error Handling** – Error messages with a retry button on fetch failure.
+- **Infinite Scroll** – Posts auto-load as you scroll via IntersectionObserver.
+- **Single Post View** – Individual post fetched by ID from the API.
+- **Nested Routes** – React Router v6 layout routes with `<Outlet />`.
 
 ## Project Structure
 
@@ -25,15 +27,15 @@ src/
 │   ├── Navbar.jsx        # Navigation bar with NavLink
 │   └── Navbar.css
 ├── data/
-│   └── posts.js          # Mock blog post data (12 posts)
+│   └── posts.js          # Original mock data (kept as reference)
 ├── pages/
-│   ├── Home.jsx          # Landing page
+│   ├── Home.jsx          # Landing page with feature cards
 │   ├── Home.css
 │   ├── BlogLayout.jsx    # Parent route with <Outlet />
 │   ├── BlogLayout.css
-│   ├── BlogList.jsx      # Paginated list + category filters
+│   ├── BlogList.jsx      # API-powered list + infinite scroll
 │   ├── BlogList.css
-│   ├── BlogPost.jsx      # Single post view (useParams)
+│   ├── BlogPost.jsx      # Single post view (fetched by ID)
 │   └── BlogPost.css
 ├── App.jsx               # Route definitions
 ├── App.css
@@ -41,13 +43,12 @@ src/
 └── index.css             # Global styles
 ```
 
-## Route Structure
+## API Endpoints Used
 
-| Path | Component | Description |
-|------|-----------|-------------|
-| `/` | `Home` | Landing page |
-| `/blog` | `BlogLayout` → `BlogList` | Paginated blog list (nested index route) |
-| `/blog/:id` | `BlogLayout` → `BlogPost` | Single post view (route parameter) |
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/posts?_page=N&_limit=10` | GET | Paginated list of posts |
+| `/posts/:id` | GET | Single post by ID |
 
 ## How to Run
 
@@ -59,6 +60,7 @@ npm run dev
 ## Tech Stack
 
 - React 19
-- React Router v6 (react-router-dom)
+- Axios
+- React Router v6
 - Vite
 - Vanilla CSS
